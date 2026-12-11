@@ -6,6 +6,7 @@ on:
     # altera estes caminhos executa apenas a validação didática.
     paths-ignore:
       - 'checklist-qa-*.md'
+      - 'nota-workshop-*.md'
       - 'docs/workshop/**'
       - 'scripts/workshop/**'
       - '.github/workflows/validacao-didatica-*.yml'

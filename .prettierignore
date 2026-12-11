@@ -4,4 +4,5 @@ coverage
 package-lock.json
 reports/
 checklist-qa-*.md
+nota-workshop-*.md
 docs/workshop/
