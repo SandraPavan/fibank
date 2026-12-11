@@ -15,7 +15,7 @@ Se ainda não tiver isso, veja [ngrok.com/download](https://ngrok.com/download) 
 
 ```bash
 cd finbank
-npm run workshop:start
+docker compose up --build --wait
 ```
 
 Aguarda os healthchecks e confirma a aplicação em `http://localhost:8080/`.

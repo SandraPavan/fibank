@@ -34,19 +34,22 @@ revisão é feita pela sua dupla.
 
 ### Lab 3 — Comandos
 
-Um por vez, com o Docker Desktop aberto:
+Um por vez, na raiz do clone, com o Docker Desktop aberto. Não é preciso
+instalar Node.js nem rodar `npm ci`:
 
 ```bash
-npm run workshop:start
-npm run workshop:status
-docker compose -p finbank -f compose.yaml ps -a
-docker compose -p finbank -f compose.yaml logs --tail 50 api web
+docker compose up --build --wait
+docker compose ps -a
+docker compose logs --tail 50 api web
 curl --fail http://localhost:8080/api/health
 ```
 
-A interface fica em `http://localhost:8080/`. Ao terminar, use
-`npm run workshop:stop`, que preserva os dados. Não use `workshop:reset`: ele
-apaga os dados locais.
+O esperado é `mongo`, `api` e `web` como `healthy`, `mongo-init` como
+`Exited (0)` e a resposta `{"status":"ok"}`. A interface fica em
+`http://localhost:8080/`.
+
+Ao terminar, use `docker compose down`, que preserva os dados. Não use
+`docker compose down --volumes`: ele apaga os dados locais.
 
 ## Encontro 2
 

@@ -8,11 +8,12 @@ Fundação local do monorepo FinBank, composta por uma API NestJS, uma aplicaç�
 
 ## Pré-requisitos
 
-- Para desenvolvimento e execução dos gates npm: Node.js exatamente na versão
-  24.15.0 e npm 11.9.0.
-- Para executar a stack pelos comandos `workshop:*`: Node.js/npm nas versões acima,
-  Docker Engine e Docker Compose. Os containers não exigem CLIs de framework nem
-  MongoDB instalados no host.
+- Para executar a aplicação: somente Docker Engine (ou Docker Desktop) e Docker
+  Compose, com `docker compose up --build --wait` na raiz. Node.js, npm,
+  dependências e MongoDB ficam dentro dos containers; não é preciso instalá-los
+  no host. Os demais comandos estão em [Primeiros passos](../README.md#primeiros-passos).
+- Para desenvolvimento, execução dos gates npm e dos atalhos `workshop:*`:
+  Node.js exatamente na versão 24.15.0 e npm 11.9.0, além do Docker.
 
 Não é necessário instalar NestJS CLI, Vue CLI ou qualquer outra ferramenta globalmente.
 

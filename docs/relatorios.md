@@ -9,8 +9,14 @@ locais").
 
 ## Gerar os relatórios
 
-Com a stack no ar (`npm run workshop:start` — necessário para as pernas de
-integração e E2E, que sobem contra `http://localhost:8080`):
+Esta é uma tarefa de quem mantém o projeto ou facilita o workshop: exige
+Node.js 24.15.0, npm 11.9.0 e `npm ci` no host (veja
+[Para desenvolver](../README.md#para-desenvolver-opcional)). Quem só usa a
+aplicação não precisa gerar relatórios.
+
+Com a stack no ar (`docker compose up --build --wait` ou
+`npm run workshop:start` — necessário para as pernas de integração e E2E, que
+sobem contra `http://localhost:8080`):
 
 ```bash
 cd finbank

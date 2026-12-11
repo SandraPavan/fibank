@@ -1,6 +1,6 @@
 # Acesso ao finbank: usuários, cadastro e facilitador
 
-Com a stack no ar (`npm run workshop:start`):
+Com a stack no ar (`docker compose up --build --wait`, na raiz do projeto):
 
 - App: http://localhost:8080/
 - API: http://localhost:8080/api/v1

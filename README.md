@@ -26,18 +26,56 @@ contratos HTTP e códigos de erro ficam na [referência técnica](docs/referenci
 
 ## Primeiros passos
 
-Pré-requisitos: Node.js 24.15.0, npm 11.9.0 e Docker com Compose.
+Pré-requisitos: Git e Docker Desktop (ou Docker Engine) com Compose. Não é
+preciso instalar Node.js, npm nem MongoDB: o Docker Compose constrói a API e a
+web e sobe o MongoDB em containers.
+
+Na raiz do clone, com o Docker aberto:
 
 ```bash
 cd finbank
-nvm use
-npm ci
-npm run workshop:start
+docker compose up --build --wait
 ```
 
-Abra `http://localhost:8080/`. Para parar sem perder dados, use
-`npm run workshop:stop`; para voltar ao estado inicial, `npm run workshop:reset`.
-Credenciais e cadastro de novos perfis estão em [acesso.md](docs/acesso.md).
+A primeira execução baixa as imagens e instala as dependências dentro delas, o
+que pode levar alguns minutos. Quando o comando terminar, abra
+`http://localhost:8080/`. Credenciais e cadastro de novos perfis estão em
+[acesso.md](docs/acesso.md).
+
+| Para…                       | Comando                                                                       |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| Subir ou atualizar a stack  | `docker compose up --build --wait`                                            |
+| Ver o estado dos serviços   | `docker compose ps -a`                                                        |
+| Ler os logs da API e da web | `docker compose logs --tail 50 api web`                                       |
+| Conferir a saúde da API     | `curl --fail http://localhost:8080/api/health`                                |
+| Parar sem perder dados      | `docker compose down`                                                         |
+| Voltar ao estado inicial    | `docker compose down --volumes` e, depois, `docker compose up --build --wait` |
+
+Em `docker compose ps -a`, o serviço `mongo-init` aparece como `Exited (0)`:
+ele só configura o MongoDB e termina, o que é o esperado. `down --volumes`
+**apaga os dados locais**; use-o só quando quiser recomeçar do zero.
+
+Se outro programa já usar a porta 8080, o Compose falha com uma mensagem como
+`ports are not available` ou `address already in use`. Encerre esse programa e
+repita o comando. Mantenha uma única cópia do FinBank no ar por computador: os
+nomes de rede e volumes são fixos, e uma segunda cópia falha ao iniciar o
+MongoDB (`container ... is unhealthy`).
+
+### Para desenvolver (opcional)
+
+Só é preciso instalar Node.js 24.15.0 e npm 11.9.0 para alterar o código,
+rodar lint, typecheck e testes, ou gerar relatórios:
+
+```bash
+nvm use
+npm ci
+npm run prisma:generate --workspace @finbank/api
+```
+
+Com isso, os atalhos `npm run workshop:start`, `workshop:status`,
+`workshop:stop` e `workshop:reset` também ficam disponíveis. Eles usam o mesmo
+`compose.yaml` e acrescentam a checagem prévia da porta 8080 e um resumo do
+estado dos serviços.
 
 ## Como funciona
 
