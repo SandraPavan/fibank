@@ -35,9 +35,7 @@ describe('parseSimulationConfig / guardas de habilitação', () => {
     expect(parseSimulationConfig({ WORKSHOP_MODE: 'false' }).enabled).toBe(
       false,
     );
-    expect(parseSimulationConfig({ WORKSHOP_MODE: 'true' }).enabled).toBe(
-      true,
-    );
+    expect(parseSimulationConfig({ WORKSHOP_MODE: 'true' }).enabled).toBe(true);
   });
 
   it('falha a inicialização em NODE_ENV=production sem WORKSHOP_MODE', () => {
@@ -164,8 +162,7 @@ describe('DATA_SCENARIOS', () => {
     const gaps = transactions
       .slice(1)
       .map(
-        (t, i) =>
-          t.createdAt.getTime() - transactions[i]!.createdAt.getTime(),
+        (t, i) => t.createdAt.getTime() - transactions[i]!.createdAt.getTime(),
       );
     expect(gaps.every((gap) => gap === 2 * 60 * 1000)).toBe(true);
   });

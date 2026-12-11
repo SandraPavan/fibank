@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto';
 import type { Recipient, Transaction } from '../repositories/models';
-import { BASE_ACCOUNT_ID, recipients as baseRecipients } from '../database/fixtures';
+import {
+  BASE_ACCOUNT_ID,
+  recipients as baseRecipients,
+} from '../database/fixtures';
 
 /**
  * Cenários nomeados de `dev/07-dados-e-cenarios.md` /

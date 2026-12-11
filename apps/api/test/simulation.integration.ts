@@ -98,13 +98,20 @@ it.each([
   'stale-review',
   'duplicate-retry',
   'new-device-legitimate',
-])('aplica o cenário %s de forma idempotente (reaplicar não duplica)', async (scenarioId) => {
-  await spec().post(`${base}/scenarios/${scenarioId}/apply`).expectStatus(201);
-  const first = await db.transaction.count();
-  await spec().post(`${base}/scenarios/${scenarioId}/apply`).expectStatus(201);
-  const second = await db.transaction.count();
-  expect(second).toBe(first);
-});
+])(
+  'aplica o cenário %s de forma idempotente (reaplicar não duplica)',
+  async (scenarioId) => {
+    await spec()
+      .post(`${base}/scenarios/${scenarioId}/apply`)
+      .expectStatus(201);
+    const first = await db.transaction.count();
+    await spec()
+      .post(`${base}/scenarios/${scenarioId}/apply`)
+      .expectStatus(201);
+    const second = await db.transaction.count();
+    expect(second).toBe(first);
+  },
+);
 
 it('recusa cenário desconhecido sem escrever nada', async () => {
   const before = await db.transaction.count();

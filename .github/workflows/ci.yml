@@ -2,6 +2,13 @@ name: CI
 
 on:
   pull_request:
+    # Arquivos individuais dos laboratórios (docs/laboratorios): um PR que só
+    # altera estes caminhos executa apenas a validação didática.
+    paths-ignore:
+      - 'checklist-qa-*.md'
+      - 'docs/workshop/**'
+      - 'scripts/workshop/**'
+      - '.github/workflows/validacao-didatica-*.yml'
   push:
     branches: [main]
 

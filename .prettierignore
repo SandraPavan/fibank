@@ -3,3 +3,5 @@ dist
 coverage
 package-lock.json
 reports/
+checklist-qa-*.md
+docs/workshop/
