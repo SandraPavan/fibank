@@ -36,6 +36,8 @@ jobs:
           cache: npm
       - run: npm install -g npm@${{ env.NPM_VERSION }}
       - run: npm ci
+      # `npm ci` não gera o Prisma Client; sem ele, o typecheck falha.
+      - run: npm run prisma:generate --workspace @finbank/api
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
@@ -52,6 +54,8 @@ jobs:
           cache: npm
       - run: npm install -g npm@${{ env.NPM_VERSION }}
       - run: npm ci
+      # `npm ci` não gera o Prisma Client; sem ele, o teste da API falha.
+      - run: npm run prisma:generate --workspace @finbank/api
       # Cobertura foi avaliada nesta história e revertida: @vitest/coverage-v8
       # e @vitest/coverage-istanbul puxam glob@10.5.0 (depreciado) via
       # test-exclude@7.0.2, e a única correção via `overrides` esbarra na

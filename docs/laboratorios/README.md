@@ -47,3 +47,53 @@ curl --fail http://localhost:8080/api/health
 A interface fica em `http://localhost:8080/`. Ao terminar, use
 `npm run workshop:stop`, que preserva os dados. Não use `workshop:reset`: ele
 apaga os dados locais.
+
+## Encontro 2
+
+| Lab                     | Modelo                                                   | Onde usar                                              |
+| ----------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| 4. Validação local      | [entrega-didatica.md](modelos/entrega-didatica.md)       | `docs/workshop/SEU-USUARIO/entrega-didatica.md`        |
+| 4. Validação local      | [validar-entrega.sh](modelos/validar-entrega.sh)         | `scripts/workshop/SEU-USUARIO/validar-entrega.sh`      |
+| 5. GitHub Actions       | [validacao-didatica.yml](modelos/validacao-didatica.yml) | `.github/workflows/validacao-didatica-SEU-USUARIO.yml` |
+| 5. GitHub Actions       | [descricao-pr-lab5.md](modelos/descricao-pr-lab5.md)     | Descrição do PR, no GitHub                             |
+| 6. Falha e correção     | Nenhum                                                   | Editar o documento do Lab 4                            |
+| 7. Evidências e decisão | [decisao-lab7.md](modelos/decisao-lab7.md)               | Comentário no PR do Lab 5                              |
+
+### Lab 4 — Copiar o documento e o script
+
+Já na sua branch `ci/actions-didatico-SEU-USUARIO`:
+
+```bash
+mkdir -p docs/workshop/SEU-USUARIO scripts/workshop/SEU-USUARIO
+cp docs/laboratorios/modelos/entrega-didatica.md docs/workshop/SEU-USUARIO/
+cp docs/laboratorios/modelos/validar-entrega.sh scripts/workshop/SEU-USUARIO/
+```
+
+Abra o script copiado, troque `SEU-USUARIO` na linha `arquivo=` e salve. Depois:
+
+```bash
+bash scripts/workshop/SEU-USUARIO/validar-entrega.sh
+echo $?
+```
+
+O resultado esperado é a mensagem `OK` e o código `0`.
+
+### Lab 5 — Copiar o workflow
+
+```bash
+cp docs/laboratorios/modelos/validacao-didatica.yml .github/workflows/validacao-didatica-SEU-USUARIO.yml
+```
+
+No arquivo copiado, troque `SEU-USUARIO` nos **três** lugares: `name` do
+workflow, `name` do job e `run`. No PR deve aparecer só o check
+`Validar documento SEU-USUARIO`.
+
+### Lab 6 — Provocar e corrigir a falha
+
+Só no **seu** documento, troque `## Recuperação` por `## Retomada`, execute o
+script e envie o commit. Depois restaure o título e envie outro commit.
+
+### Lab 7 — Registrar a decisão
+
+Copie o [modelo](modelos/decisao-lab7.md) para um comentário no PR e substitua
+tudo que está entre colchetes pelo que você realmente observou.
