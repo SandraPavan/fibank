@@ -8,6 +8,6 @@ Documento de treinamento para compreender uma validação automatizada.
 
 Executar o check e revisar o conteúdo manualmente.
 
-## Retomada
+## Recuperação
 
 Corrigir a instrução em uma nova alteração revisada quando necessário.
