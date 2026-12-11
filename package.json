@@ -47,6 +47,6 @@
     "vitest": "3.2.7"
   },
   "allowScripts": {
-    "cypress@16.1.0": true
+    "cypress@16.3.0": true
   }
 }

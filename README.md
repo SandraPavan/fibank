@@ -278,7 +278,7 @@ As versões são fixadas nos `package.json` e em `.nvmrc`.
 | Testes         | Vitest                   | 3.2.7                  |
 | Testes         | Vue Test Utils / jsdom   | 2.5.0 / 29.0.0         |
 | Testes         | PactumJS                 | 3.8.0                  |
-| Testes         | Cypress                  | 16.1.0                 |
+| Testes         | Cypress                  | 16.3.0                 |
 | Qualidade      | ESLint / Prettier        | 10.9.1 / 3.6.2         |
 | Execução local | Docker Compose           | —                      |
 
